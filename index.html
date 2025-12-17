@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateen Craft - Best Video Agency</title>
+<style>
+/* ====== General ====== */
+body { margin:0; font-family: 'Arial', sans-serif; background-color:#f0f0f0; scroll-behavior: smooth; }
+header { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background: linear-gradient(135deg,#640d75,#ff007a); color:white; box-shadow:0 4px 10px rgba(0,0,0,0.3); position:sticky; top:0; z-index:1000; flex-wrap:wrap;}
+.logo { display:flex; align-items:center; }
+.logo img { width:70px; height:70px; object-fit:cover; margin-right:15px; border-radius:12px; transition:transform 0.3s; }
+.logo img:hover { transform:rotate(-10deg) scale(1.1); }
+.logo span { font-size:30px; font-weight:bold; letter-spacing:1px; }
+
+/* Navigation */
+nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; position: relative; transition: 0.3s; }
+nav a::after { content:''; position:absolute; width:0; height:2px; bottom:-3px; left:0; background: #ff007a; transition: width 0.4s ease; }
+nav a:hover::after { width:100%; }
+nav a:hover { text-shadow: 0 0 10px #ff007a, 0 0 20px #640d75; }
+
+.contact { display:flex; align-items:center; gap:30px; }
+.phone { display:flex; align-items:center; gap:10px; font-size:18px; background-color: rgba(255,255,255,0.1); padding:8px 12px; border-radius:25px; transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+.phone img { width:25px; height:25px; }
+.phone:hover { background-color: rgba(255,255,255,0.25); transform: scale(1.05); box-shadow: 0 0 15px #ff007a, 0 0 30px #640d75; }
+
+.social-icons img { width:28px; height:28px; cursor:pointer; transition: transform 0.3s, filter 0.3s, box-shadow 0.3s; }
+.social-icons img:hover { transform: scale(1.3) rotate(15deg); filter: brightness(1.5); box-shadow: 0 0 15px #ff007a, 0 0 30px #640d75; }
+
+/* Hero */
+.hero { position:relative; height:90vh; display:flex; justify-content:center; align-items:center; overflow:hidden; text-align:center; color:white; }
+.hero::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:url('https://cdn.mos.cms.futurecdn.net/6ZSTwXkAVAcsmqP5gvGAKj.jpg') no-repeat center/cover; animation: moveBackground 25s linear infinite; z-index:-3; }
+.hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(to bottom,rgba(0,0,0,0.4),rgba(0,0,0,0.7)); z-index:-1; }
+@keyframes moveBackground{0%{transform:scale(1) translateX(0);}50%{transform:scale(1.1) translateX(-50px);}100%{transform:scale(1) translateX(0);} }
+.hero-content{ z-index:2; max-width:800px; padding:20px; animation:fadeIn 2s ease forwards; opacity:0; }
+@keyframes fadeIn{ to{opacity:1;} }
+.hero-content h1{ font-size:60px; margin-bottom:20px; text-shadow:2px 2px 15px rgba(0,0,0,0.7); animation: slideIn 1.5s ease forwards; opacity:0; }
+.hero-content p{ font-size:24px; margin-bottom:30px; text-shadow:1px 1px 10px rgba(0,0,0,0.6); animation: slideIn 1.8s ease forwards; opacity:0; }
+@keyframes slideIn{ to{opacity:1; transform:translateY(0);} from{opacity:0; transform:translateY(20px);} }
+.hero-content a{ text-decoration:none; padding:18px 40px; background: linear-gradient(45deg,#ff007a,#640d75); color:white; font-weight:bold; border-radius:30px; transition:all 0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+.hero-content a:hover{ transform:scale(1.1); box-shadow:0 10px 20px rgba(0,0,0,0.5); animation: lightningGlow 1s infinite alternate;}
+@keyframes lightningGlow {
+  0% { box-shadow: 0 5px 15px rgba(255,0,122,0.3); }
+  50% { box-shadow: 0 5px 25px rgba(255,0,122,0.7), 0 0 50px rgba(100,13,117,0.5); }
+  100% { box-shadow: 0 5px 15px rgba(255,0,122,0.3); }
+}
+
+/* Section Titles */
+section{ padding:80px 20px; max-width:1200px; margin:0 auto; }
+h2{text-align:center; font-size:36px; margin-bottom:50px; color:#640d75; }
+
+/* Services */
+.service-item{ display:flex; flex-wrap:wrap; margin-bottom:60px; align-items:center; }
+.service-item img{ flex:1; min-width:300px; max-width:500px; border-radius:15px; object-fit:cover; transition:transform 0.5s; }
+.service-item img:hover{ transform:scale(1.05); }
+.service-text{ flex:2; padding:20px 40px; font-size:18px; opacity:0; transform:translateX(50px); transition: all 1s ease; }
+
+/* About */
+.about{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:30px; }
+.about-images{ flex:1; min-width:300px; }
+.about-images img{ width:100%; border-radius:12px; object-fit:cover; transition: transform 0.3s; }
+.about-images img:hover{ transform:scale(1.05); }
+.company-details{ flex:2; min-width:300px; font-size:20px; line-height:1.8; }
+.company-details .detail{ margin-bottom:10px; }
+
+/* Stats */
+.about-visuals{ position:relative; background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=1950&q=80') no-repeat center/cover; color:white; text-align:center; overflow:hidden; }
+.about-visuals::before{ content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:-1; }
+.stats{ display:flex; justify-content:center; gap:50px; flex-wrap:wrap; }
+.stat{ font-size:28px; font-weight:bold; text-align:center; }
+.stat span{ display:block; font-size:60px; color:#ff007a; margin-bottom:10px; }
+
+/* Portfolio */
+.portfolio-grid{ display:flex; flex-wrap:wrap; gap:30px; justify-content:center; }
+.portfolio-item{ flex:1 1 300px; border-radius:12px; overflow:hidden; opacity:0; transform:scale(0.8); transition: all 0.8s ease; }
+.portfolio-item img{ width:100%; height:200px; object-fit:cover; transition:transform 0.3s, box-shadow 0.3s; }
+.portfolio-item:hover img{ transform:scale(1.12); box-shadow: 0 0 20px #ff007a, 0 0 40px #640d75; }
+
+/* Testimonials */
+.testimonials{ display:flex; flex-wrap:wrap; gap:30px; justify-content:center; }
+.testimonial{ flex:1 1 300px; background:white; padding:25px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); opacity:0; transform:translateY(50px); transition: all 0.8s ease; }
+.testimonial p{ font-size:18px; margin-bottom:15px; }
+.testimonial h4{ margin:0; font-weight:bold; color:#640d75; }
+
+/* Pricing */
+.pricing-cards{ display:flex; flex-wrap:wrap; gap:30px; justify-content:center; }
+.pricing-card{ flex:1 1 250px; background:white; padding:30px; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition: transform 0.5s ease, box-shadow 0.5s ease; position: relative; overflow: hidden; }
+.pricing-card::before{ content:''; position:absolute; top:0; left: -75%; width:50%; height:100%; background: linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0)); transform: skewX(-25deg); transition: all 0.7s; }
+.pricing-card:hover::before{ left:125%; }
+.pricing-card:hover{ transform: translateY(-10px) scale(1.05); box-shadow: 0 15px 30px rgba(255,0,122,0.4), 0 10px 20px rgba(100,13,117,0.3); }
+.pricing-card h3{ font-size:28px; margin-bottom:15px; color:#640d75; }
+.pricing-card p{ font-size:18px; margin-bottom:20px; }
+.pricing-card .price{ font-size:36px; color:#ff007a; margin-bottom:15px; }
+
+/* Blog */
+.blog-section{ background:#fff; padding:80px 20px; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1); margin-bottom:50px; }
+
+/* Footer */
+footer{ background:#640d75; color:white; padding:50px 20px; text-align:center; }
+footer a{ color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+footer a:hover{text-decoration:underline;}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+  header { flex-direction: column; align-items: flex-start; padding: 15px; }
+  nav { margin: 10px 0; width: 100%; text-align: center; }
+  nav a { display: inline-block; margin: 8px; font-size: 16px; }
+  .contact { flex-direction: column; gap: 15px; margin-top: 10px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-content p { font-size: 18px; }
+  .service-item { flex-direction: column; text-align: center; }
+  .service-text { padding: 15px 0; }
+  .about { flex-direction: column; }
+  .pricing-cards { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.Rk7qSMe6nxmz4GJe6ygZBgHaLH?pid=Api&P=0&h=220" alt="Logo" loading="lazy">
+    <span>Mateen Craft</span>
+  </div>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#blog">Blog</a>
+  </nav>
+  <div class="contact">
+    <div class="phone">
+      <img src="https://i.pinimg.com/736x/26/a1/57/26a157f7c6a23f9f12caef337ac267f4.jpg" alt="Phone" loading="lazy">
+      +92 300 1234567
+    </div>
+    <div class="social-icons">
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook" loading="lazy"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" loading="lazy"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" loading="lazy"></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Mateen Craft</h1>
+    <p>Creating Stunning Videos & Content That Captures Your Audience</p>
+    <a href="#pricing">Get Started</a>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="service-item">
+    <img src="https://assets-global.website-files.com/5fac161927bf86485ba43fd0/643bd32d9c2eb7a7be846e51_Blog%20Cover_2023_04_%20Video%20Editing%20Tutorial%20for%20Beginners_%20101%20Video%20Editor%20Guide%20(1).webp" alt="Video Production" loading="lazy">
+    <div class="service-text"><h3>Video Production</h3><p>Professional video production services covering corporate, social media, and event videos. We handle concept to delivery.</p></div>
+  </div>
+  <div class="service-item">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.MpWIzWtUqjKeP1ocgSYGCwHaEK?pid=Api&P=0&h=220" alt="Editing Services" loading="lazy">
+    <div class="service-text"><h3>Editing Services</h3><p>High-end editing: color correction, motion graphics, sound design for ads, YouTube content, and presentations.</p></div>
+  </div>
+  <div class="service-item">
+    <img src="https://d33wubrfki0l68.cloudfront.net/f9a3d360ac4da3f02b1888bbf1c05929d4e0d8a1/7abfd/blog/static/026edeb3a49c94ecc2a53afd205c0d9a/de8d1/asian-professional-video-editor-sitting-multi-monitor-workspace-while-enhancing-movie-footage-quality-using-advanced-software-post-production-house-team-leader-editing-film-frames-scaled.jpg" alt="Animation" loading="lazy">
+    <div class="service-text"><h3>Animation & Motion Graphics</h3><p>Explainer videos, intros, animated logos. Engaging motion design for maximum impact.</p></div>
+  </div>
+  <div class="service-item">
+    <img src="https://assets-global.website-files.com/5fac161927bf86485ba43fd0/64076c6cd28e04093171e7ef_Blog%20Cover_2023_02_10%20Video%20Editing%20Ideas%20for%20Beginners%20to%20Create%20Professionally.webp" alt="Marketing" loading="lazy">
+    <div class="service-text"><h3>Marketing & Branding</h3><p>Video marketing campaigns, brand videos, social content to boost engagement and conversions.</p></div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+  <div class="about-images"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=600&q=80" alt="Video Editing" loading="lazy"></div>
+  <div class="company-details">
+    <h2>About Us</h2>
+    <p class="detail">✅ Trusted company running for <strong>3 years</strong></p>
+    <p class="detail">✅ Completed more than <strong>3,000 projects</strong></p>
+    <p class="detail">✅ Currently handling <strong>455+ ongoing projects</strong></p>
+    <p class="detail">✅ Delivering top-notch video content worldwide</p>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="about-visuals">
+  <div class="stats">
+    <div class="stat"><span class="counter" data-target="3000">0</span> Projects Completed</div>
+    <div class="stat"><span class="counter" data-target="455">0</span> Projects Ongoing</div>
+    <div class="stat"><span class="counter" data-target="3">0</span> Years of Experience</div>
+    <div class="stat"><span class="counter" data-target="1">0</span> Global Presence</div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio">
+  <h2>Portfolio</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?fit=crop&w=400&q=80" alt="Project 1" loading="lazy"></div>
+    <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?fit=crop&w=400&q=80" alt="Project 2" loading="lazy"></div>
+    <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=400&q=80" alt="Project 3" loading="lazy"></div>
+    <div class="portfolio-item"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?fit=crop&w=400&q=80" alt="Project 4" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonial">
+    <p>"Mateen Craft transformed our brand videos. Highly recommended!"</p>
+    <h4>Ali Khan</h4>
+  </div>
+  <div class="testimonial">
+    <p>"Fast, creative, and professional team. Loved the results!"</p>
+    <h4>Sarah Ahmed</h4>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="pricing-cards">
+  <h2>Pricing Plans</h2>
+  <div class="pricing-card">
+    <h3>Basic</h3>
+    <p>For small projects</p>
+    <div class="price">99$</div>
+    <p>Includes 2 videos, basic editing, 1 revision</p>
+  </div>
+  <div class="pricing-card">
+    <h3>Standard</h3>
+    <p>For medium projects</p>
+    <div class="price">$499$</div>
+    <p>Includes 5 videos, advanced editing, 3 revisions</p>
+  </div>
+  <div class="pricing-card">
+    <h3>Premium</h3>
+    <p>For large projects</p>
+    <div class="price">$999</div>
+    <p>Unlimited videos, full editing suite, unlimited revisions</p>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" class="blog-section">
+  <h2>Latest Blogs</h2>
+  <p>Read our latest tips, tutorials, and industry insights in video production and editing.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Mateen Craft | All Rights Reserved</p>
+  <div>
+    <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for Animations
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.style.opacity='1', entry.target.style.transform='translateX(0) scale(1)';
+  });
+},{threshold:0.1});
+document.querySelectorAll('.service-text, .portfolio-item, .testimonial').forEach(el=>observer.observe(el));
+
+// Counter Animation
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter=>{
+  const updateCount=()=>{
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 200;
+    if(count<target){
+      counter.innerText = Math.ceil(count+increment);
+      setTimeout(updateCount,10);
+    }else{
+      counter.innerText=target;
+    }
+  };
+  updateCount();
+});
+</script>
+
+</body>
+</html>
